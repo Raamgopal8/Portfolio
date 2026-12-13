@@ -44,18 +44,8 @@
       }
     },
     {
-      "title": "Fledge Academy",
-      "category": "CLIENT PROJECT • EDUCATION",
-      "description": "A premium Japanese language academy platform built for professional clients, featuring interactive learning paths and automated enrollment.",
-      "tech_stack": ["Next.js", "React", "Interactive UI"],
-      "key_features": ["Interactive learning paths", "Automated enrollment system", "Japanese language curriculum"],
-      "links": {
-        "live": "https://fledgeacademy.com/"
-      }
-    },
-    {
       "title": "Successor",
-      "category": "Personal Tool • Career Development",
+      "category": "Personal Tool • Career Development • Desktop Native",
       "description": "A cutting-edge AI platform designed to revolutionize the way users learn tasks with career pathways.",
       "tech_stack": ["AI Engines", "Career Pathway Algorithms", "Interactive UI"],
       "key_features": ["Task learning optimization", "Career pathway recommendations", "AI-driven insights"],
@@ -63,6 +53,54 @@
         "live": "https://github.com/Raamgopal8/Successor/releases/tag/v0.1.8",
         "codebase": "https://github.com/Raamgopal8/Successor.git"
       }
+    }
+  ],
+  "client_projects": [
+    {
+      "title": "Fledge Academy",
+      "category": "EDUCATION • WEB PLATFORM • Ecosystem",
+      "description": "A premium Japanese language academy platform built for professional clients, featuring interactive learning paths and automated enrollment.",
+      "tech_stack": ["Next.js", "React", "Interactive UI"],
+      "key_features": ["Interactive learning paths", "Automated enrollment system", "Japanese language curriculum"],
+      "live": "https://fledgeacademy.com/"
+      
+    },
+    {
+      "title": "Competitive Exams Preparation Platform",
+      "category": "EDUCATION • WEB PLATFORM",
+      "description": "A comprehensive platform for competitive exam preparation, offering a wide range of study materials, practice tests, and performance analytics.",
+      "tech_stack": ["PHP", "MySQL", "JavaScript", "HTML/CSS"],
+      "key_features": ["Extensive question bank", "Adaptive learning algorithms", "Real-time performance tracking"],
+      "live": "https://cce@ksrce.ac.in"
+      
+    },
+    {
+      "title": "Fledge Portal LMS",
+      "category": "EDUCATION • WEB PLATFORM • Ecosystem",
+      "description": "A comprehensive portal for Fledge Academy, providing students and educators with access to course materials, schedules, and communication tools.",
+      "tech_stack": ["React", "Tailwind CSS", "Python", "MongoDB", "Firebase"],
+      "key_features": ["Course management system", "Student and educator dashboards", "Real-time notifications and messaging"],
+      
+      "live": "https://portal.fledgeacademy.com"
+      
+    },
+    {
+      "title": "Fledge Language Course LMS",
+      "category": "EDUCATION • WEB PLATFORM • Ecosystem",
+      "description": "A specialized learning management system for language courses, offering interactive lessons, quizzes, and progress tracking for students.",
+      "tech_stack": ["React + Astro", "Tailwind CSS", "Go", "MongoDB", "Firebase"],
+      "key_features": ["Interactive language lessons", "Quiz and assessment tools", "Progress tracking and analytics"],
+      
+      "live": "https://languagecourses.fledgeacademy.com"
+      
+    },
+    {
+      "title": "Dharaa Accessories E-commerce Platform",
+      "category": "E-COMMERCE • WEB PLATFORM",
+      "description": "An e-commerce platform for Dharaa Accessories, providing a seamless shopping experience with product listings, secure payment processing, and order management.",
+      "tech_stack": ["Next.js", "Tailwind CSS", "Node.js", "WhatsApp API", "MongoDB"],
+      "key_features": ["Product catalog and search functionality", "WhatsApp chat integration", "Order tracking and management system"],
+      "live": "https://dharaa.co.in"
     }
   ],
   "expertise": {
