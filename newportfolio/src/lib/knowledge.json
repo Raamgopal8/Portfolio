@@ -25,7 +25,10 @@
       "tech_stack": ["React Native", "AI Engines", "Environmental APIs"],
       "key_features": ["Environmental risk mapping", "User health profile integration", "Eco-friendly route optimization"],
       "technical_challenge": "Integrating diverse environmental data streams (AQI, Pollen, UV) with real-time navigation while maintaining low battery consumption.",
-      "solution": "Implemented an asynchronous data fetching layer with local caching and a custom Dijkstra-based routing algorithm optimized for risk vectors."
+      "solution": "Implemented an asynchronous data fetching layer with local caching and a custom Dijkstra-based routing algorithm optimized for risk vectors.",
+      "links": {
+        "codebase": "https://github.com/Raamgopal8/safepath.git"
+      }
     },
     {
       "title": "Real-Time Surplus Engine",
@@ -34,42 +37,37 @@
       "tech_stack": ["Next.js", "Firestore", "Gemini AI", "Tailwind CSS"],
       "key_features": ["Lazy Authentication flow", "Real-time resource matching", "AI-driven allocation logic"],
       "technical_challenge": "Managing complex state transitions in a high-concurrency marketplace without sacrificing UI responsiveness.",
-      "solution": "Leveraged Firestore real-time listeners combined with a 'Lazy Auth' strategy to reduce initial bounce rates and ensure data consistency."
-    },
-    {
-      "title": "System Failure Detector",
-      "category": "INFRASTRUCTURE • MONITORING",
-      "description": "Advanced cloud monitoring simulation environment designed for training AI agents in incident response and recovery.",
-      "tech_stack": ["Cloud Monitoring", "Simulation Engines", "AI Training Frameworks"],
-      "key_features": ["Incident response simulation", "Agent recovery training", "Real-time metrics visualization"]
-    },
-    {
-      "title": "Tutorx Bandit Service",
-      "category": "BACKEND • ML SERVICE",
-      "description": "Reinforcement learning-based recommendation engine utilizing LinUCB algorithms for personalized education paths.",
-      "tech_stack": ["FastAPI", "Python", "LinUCB", "PostgreSQL"],
-      "key_features": ["Reinforcement learning recommendations", "Personalized learning paths", "Course boosting algorithms"],
-      "technical_challenge": "Balancing exploration and exploitation in real-time to provide personalized learning recommendations with minimal user interaction data.",
-      "solution": "Deployed a LinUCB (Linear Upper Confidence Bound) contextual bandit algorithm to dynamically adjust weights based on reward signals from user engagement."
-    },
-    {
-      "title": "Resume AI Suggest",
-      "category": "WEB TOOL • NLP",
-      "description": "Streamlit-powered analysis tool using OpenAI to provide actionable improvements for resumes based on specific job roles.",
-      "tech_stack": ["Streamlit", "Python", "OpenAI API", "NLP"],
-      "key_features": ["Resume parsing", "Role-based suggestions", "Actionable improvement metrics"]
+      "solution": "Leveraged Firestore real-time listeners combined with a 'Lazy Auth' strategy to reduce initial bounce rates and ensure data consistency.",
+      "links": {
+        "live": "https://focus-mechanic-406414.web.app/",
+        "codebase": "https://github.com/Raamgopal8/surplusengine.git"
+      }
     },
     {
       "title": "Fledge Academy",
       "category": "CLIENT PROJECT • EDUCATION",
       "description": "A premium Japanese language academy platform built for professional clients, featuring interactive learning paths and automated enrollment.",
       "tech_stack": ["Next.js", "React", "Interactive UI"],
-      "key_features": ["Interactive learning paths", "Automated enrollment system", "Japanese language curriculum"]
+      "key_features": ["Interactive learning paths", "Automated enrollment system", "Japanese language curriculum"],
+      "links": {
+        "live": "https://fledgeacademy.com/"
+      }
+    },
+    {
+      "title": "Successor",
+      "category": "Personal Tool • Career Development",
+      "description": "A cutting-edge AI platform designed to revolutionize the way users learn tasks with career pathways.",
+      "tech_stack": ["AI Engines", "Career Pathway Algorithms", "Interactive UI"],
+      "key_features": ["Task learning optimization", "Career pathway recommendations", "AI-driven insights"],
+      "links": {
+        "live": "https://github.com/Raamgopal8/Successor/releases/tag/v0.1.8",
+        "codebase": "https://github.com/Raamgopal8/Successor.git"
+      }
     }
   ],
   "expertise": {
     "frontend": {
-      "core": ["Next.js 15", "React 19", "TypeScript"],
+      "core": ["Next.js", "React"],
       "styling": ["Tailwind CSS", "Material UI", "Glassmorphism"],
       "motion": ["Framer Motion", "CSS Animations"]
     },

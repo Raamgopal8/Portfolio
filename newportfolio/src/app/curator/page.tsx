@@ -7,7 +7,7 @@ const SUGGESTED_QUESTIONS = [
   "What is Raamgopal's primary tech stack?",
   "Tell me about the SafePath AI project.",
   "How does the Real-Time Surplus Engine work?",
-  "What is the Tutorx Bandit Service?",
+  "What is the Successor project about?",
   "Explain Raamgopal's design philosophy."
 ];
 
@@ -15,26 +15,63 @@ const SUGGESTED_QUESTIONS = [
 const MarkdownText = ({ text }: { text: string }) => {
   // Bold: **text**
   // Lists: - item
+  // Links: [label](https://...) or bare https://...
   const lines = text.split('\n');
+  const pattern = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*.*?\*\*|https?:\/\/[^\s)]+)/g;
+
+  const renderInline = (value: string) =>
+    value.split(pattern).map((part, j) => {
+      const mdLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (mdLink) {
+        return (
+          <a
+            key={j}
+            href={mdLink[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 font-semibold underline decoration-current/40 hover:decoration-current transition-colors break-all"
+          >
+            {mdLink[1]}
+            <span className="material-symbols-outlined !text-sm">arrow_outward</span>
+          </a>
+        );
+      }
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={j} className="font-bold text-primary underline decoration-primary/20">{part.slice(2, -2)}</strong>;
+      }
+      if (/^https?:\/\/[^\s)]+$/.test(part)) {
+        const url = part.replace(/[.,;:!?]+$/, '');
+        const trailing = part.slice(url.length);
+        return (
+          <React.Fragment key={j}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-medium underline decoration-current/40 hover:decoration-current transition-colors break-all"
+            >
+              {url}
+              <span className="material-symbols-outlined !text-sm">arrow_outward</span>
+            </a>
+            {trailing}
+          </React.Fragment>
+        );
+      }
+      return part;
+    });
+
   return (
     <div className="space-y-2">
       {lines.map((line, i) => {
-        let content: any = line;
-        
+        let content = line;
+
         // Handle lists
         const isListItem = line.trim().startsWith('- ');
         if (isListItem) {
           content = line.trim().substring(2);
         }
 
-        // Handle bolding
-        const parts = String(content).split(/(\*\*.*?\*\*)/g);
-        const rendered = parts.map((part, j) => {
-          if (part.startsWith('**') && part.endsWith('**')) {
-            return <strong key={j} className="font-bold text-primary underline decoration-primary/20">{part.slice(2, -2)}</strong>;
-          }
-          return part;
-        });
+        const rendered = renderInline(content);
 
         if (isListItem) {
           return (
@@ -64,7 +101,7 @@ export default function CuratorChatbot() {
       setMessages(JSON.parse(saved));
     } else {
       setMessages([
-        { id: 1, text: "Greetings. I am **The Curator**, his personal Mentor and AI Project Manager. I've been hired to help you explore his portfolio and give you an overview of his work and expertise.", sender: 'bot' },
+        { id: 1, text: "Greetings. I am **The Black Jack**, his personal Mentor and AI Project Manager. I've been hired to help you explore his portfolio and give you an overview of his work and expertise.", sender: 'bot' },
         { id: 2, text: "I can help you explore specific projects, explain technical implementations, or even provide insights into design patterns. What shall we investigate?", sender: 'bot' },
       ]);
     }
@@ -173,7 +210,7 @@ export default function CuratorChatbot() {
               />
             </div>
             <div>
-              <h1 className="font-headline-sm text-primary tracking-tight">The Curator</h1>
+              <h1 className="font-headline-sm text-primary tracking-tight">The Black Jack</h1>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse"></span>
                 <span className="text-[10px] font-label-caps text-on-primary-container/70 tracking-widest">Neural Core Online</span>

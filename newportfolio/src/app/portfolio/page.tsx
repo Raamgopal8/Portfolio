@@ -45,7 +45,7 @@ export default function PortfolioPage() {
 
         {/* Central Typography */}
         <div className="max-w-max text-center flex flex-col items-center z-10">
-          <span className="font-label-caps uppercase text-on-surface-variant tracking-[0.4em] mb-6 block text-[10px] md:text-xs opacity-0 animate-rise-up delay-200">A Portfolio of Software Developer</span>
+          <span className="font-label-caps uppercase text-on-surface-variant tracking-[0.4em] mb-6 block text-[10px] md:text-xs opacity-0 animate-rise-up delay-200">A Portfolio of Product Developer</span>
           <h1 className="font-serif text-[clamp(40px,10vw,100px)] text-primary leading-[0.9] font-bold tracking-tighter mb-12 opacity-0 animate-rise-up delay-400">
             Creating Digital Experiences <br/> As <RotatingText items={["Unique", "Innovative", "Purposeful"]} className="text-secondary italic font-serif drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)]" /> For Business  
           </h1>
@@ -79,7 +79,7 @@ export default function PortfolioPage() {
               <div className="w-16 h-16 rounded-full border border-outline/30 flex items-center justify-center group-hover:bg-primary group-hover:text-surface group-hover:border-primary transition-all duration-500 shadow-xl shadow-black/5">
                 <span className="material-symbols-outlined text-2xl">alternate_email</span>
               </div>
-              <span className="font-label-caps font-bold tracking-[0.2em] text-[10px]">Contact Us</span>
+              <span className="font-label-caps font-bold tracking-[0.2em] text-[10px]">Let's Connect</span>
             </button>
           </div>
         </div>
@@ -112,44 +112,45 @@ export default function PortfolioPage() {
         
         <div className="flex-1 overflow-y-auto custom-scrollbar p-8 md:p-12 space-y-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-            {[
+            {([
               {
                 title: "SafePath AI",
-                category: "MOBILE APP • AI NAVIGATION",
+                category: "MOBILE APP • AI NAVIGATION • Open Source",
                 img: "/safepath_ai.png",
-                desc: "Sustainable navigation app recommending healthier travel routes based on real-time environmental risk factors and user health profiles."
+                desc: "Sustainable navigation app recommending healthier travel routes based on real-time environmental risk factors and user health profiles.",           
+                codebase:"https://github.com/Raamgopal8/safepath.git"
               },
               {
                 title: "Real-Time Surplus Engine",
-                category: "WEB PLATFORM • RESOURCE AI",
+                category: "WEB PLATFORM • RESOURCE AI • Code Vipassana Project",
                 img: "/surplus_engine.png",
-                desc: "Intelligent resource allocation system leveraging Google Firestore and Gemini AI for optimized matching in dynamic marketplaces."
+                desc: "Intelligent resource allocation system leveraging Google Firestore and Gemini AI for optimized matching in dynamic marketplaces.",
+                link: "https://focus-mechanic-406414.web.app/",
+                codebase:"https://github.com/Raamgopal8/surplusengine.git"
               },
               {
-                title: "System Failure Detector",
-                category: "INFRASTRUCTURE • MONITORING",
-                img: "/system_failure.png",
-                desc: "Advanced cloud monitoring simulation environment designed for training AI agents in incident response and recovery."
-              },
-              {
-                title: "Tutorx Bandit Service",
-                category: "BACKEND • ML SERVICE",
-                img: "/tutorx_bandit.png",
-                desc: "Reinforcement learning-based recommendation engine utilizing LinUCB algorithms for personalized education paths."
-              },
-              {
-                title: "Resume AI Suggest",
-                category: "WEB TOOL • NLP",
-                img: "/resume_ai.png",
-                desc: "Streamlit-powered analysis tool using OpenAI to provide actionable improvements for resumes based on specific job roles."
+                title: "Successor",
+                category: "Personal Tool • Career Development",
+                img: "/successor.png",
+                desc: "A cutting-edge AI platform designed to revolutionize the categories ways learn tasks with career pathways.",
+                codebase:"https://github.com/Raamgopal8/Successor.git",
+                link: "https://github.com/Raamgopal8/Successor/releases/tag/v0.1.8"
               },
               {
                 title: "Fledge Academy",
                 category: "CLIENT PROJECT • EDUCATION",
                 img: "/fledge_academy.png",
-                desc: "A premium Japanese language academy platform built for professional clients, featuring interactive learning paths and automated enrollment."
+                desc: "A premium Japanese language academy platform built for professional clients, featuring interactive learning paths and automated enrollment.",
+                link: "https://fledgeacademy.com/",
               }
-            ].map((artifact, idx) => (
+            ] as {
+              title: string;
+              category: string;
+              img: string;
+              desc: string;
+              link?: string;
+              codebase?: string;
+            }[]).map((artifact, idx) => (
               <div key={idx} className="group cursor-pointer">
                 <div className="aspect-video bg-neutral-100 overflow-hidden rounded-2xl relative shadow-md group-hover:shadow-2xl transition-all duration-700">
                   <Image 
@@ -165,6 +166,34 @@ export default function PortfolioPage() {
                   <p className="font-label-caps text-secondary tracking-[0.2em] mb-2 text-[9px] uppercase font-bold">{artifact.category}</p>
                   <h4 className="font-serif text-xl font-medium text-primary group-hover:text-secondary transition-colors">{artifact.title}</h4>
                   <p className="font-body-md text-primary/60 mt-2 text-sm italic leading-relaxed">{artifact.desc}</p>
+                  {(artifact.link || artifact.codebase) && (
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      {artifact.link && (
+                        <a
+                          href={artifact.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant/40 font-label-caps text-[9px] font-bold tracking-[0.2em] uppercase text-primary hover:bg-primary hover:text-surface hover:border-primary transition-all duration-300"
+                        >
+                          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          Live
+                          <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                      )}
+                      {artifact.codebase && (
+                        <a
+                          href={artifact.codebase}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant/40 font-label-caps text-[9px] font-bold tracking-[0.2em] uppercase text-primary hover:bg-primary hover:text-surface hover:border-primary transition-all duration-300"
+                        >
+                          <span className="material-symbols-outlined text-sm">code</span>
+                          Codebase
+                          <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -217,7 +246,7 @@ export default function PortfolioPage() {
                 {
                   title: "Frontend Engineering",
                   icon: "auto_awesome_mosaic",
-                  skills: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Material UI"],
+                  skills: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Material UI"],
                   accent: "bg-blue-500/5"
                 },
                 {
